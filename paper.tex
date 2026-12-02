@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks,pdftitle={The asymptotic target Ramsey number of the two-row ladder}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\TR}{\mathrm{TR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\title{The asymptotic target Ramsey number\\of the two-row ladder}
+\author{Naoki Yoshida}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the two-row ladder \(L_t=P_2\square P_t\), we prove
+\(\TR(L_t)=(\sqrt{10}+o(1))t\).
+Colouring all edges incident to a fixed tenth of the vertices blue and the
+remaining edges red gives the lower bound. For the upper bound we assign
+short links to one colour and long links to the other.
+Ordering the two half-integral dual prices in opposite directions reduces the remaining
+inequality to five real variables. Two integer interval computations certify
+it on the entire domain. A regular partition and a hypergraph matching
+transfer the allocation to edge-disjoint monochromatic ladder links.
+\end{abstract}
+
+\section{Introduction}
+A Ramsey chain ending in a graph \(H\) with \(m\) edges consists of
+pairwise edge-disjoint monochromatic graphs \(H_1,\ldots,H_m\),
+where \(H_i\) has \(i\) edges, \(H_i\) embeds into \(H_{i+1}\),
+and \(H_m\cong H\). Its links may share vertices.
+The target Ramsey number \(\TR(H)\) is the least order of a complete graph
+in which every red-blue colouring admits such a chain \cite{cz}.
+\begin{theorem}\label{main}
+For \(L_t=P_2\square P_t\), we have
+\[
+  \lim_{t\to\infty}\frac{\TR(L_t)}t=\sqrt{10},
+  \qquad
+  \lim_{t\to\infty}\frac{\TR(L_t)}{R(L_t)}=\frac{\sqrt{10}}3 .
+\]
+\end{theorem}
+The second conclusion follows from the ordinary grid Ramsey asymptotic
+of Mota, S\'ark\"ozy, Schacht and Taraz \cite[Corollary 1.4]{msst}.
+Lecomte used grids to obtain connected target Ramsey counterexamples
+\cite{lecomte}. Yoshida's finite degree bound \cite{yoshida} gives the
+lower bound here. Indeed, mark \(r=\lfloor N/10\rfloor\) vertices of \(K_N\).
+Colour the edges incident to them blue and the remaining clique red. Every
+blue link has at most \(3r\) edges since the ladder has maximum degree
+three. With \(m=3t-2\), the distinct link sizes and the red edge capacity give
+\[
+ m(m+1)\le (N-r)(N-r-1)+3r(3r+1)=0.9N^2+O(N).
+\]
+This gives the lower bound. The proof of the upper bound occupies the remaining sections.
+
+
+
+\section{Fractional allocation in a template}
+A template consists of positive class masses \(p_j\) summing to one and a
+colour for each unordered pair of classes, including a diagonal for each
+class. Write \(b_{ij}=p_ip_j\) for \(i<j\) and \(b_{jj}=p_j^2/2\).
+An allocation at \(y\) is a nonnegative vector supported on one colour,
+of total mass \(y\), with total incidence at each class at most \(p_j\).
+A diagonal contributes twice. Put \(T=1/\sqrt{10}\). A measurable
+allocation is feasible if \(9\int_0^T v_h(y)\,dy\le b_h\) on every type
+\(h\). Section~\ref{transfer} explains the factor 9 and proves the transfer
+to ladder chains.
+
+Write \(E_c\) for the sum of type capacities of colour \(c\).
+Its maximum normalized degree \(\Delta_c\) is the maximum class incidence
+of its capacities divided by the respective class mass. Thus
+\(E_R+E_B=1/2\) and \(\Delta_c\le1\).
+A subgraph of mass \(l\) and normalized maximum degree at most \(l/T\)
+can supply any long interval of total integrated mass \(l\):
+use its capacities proportionally to \(y\). A short interval supplying
+mass \(q\) is \([0,\sqrt{2q/9}]\); it suffices that its subgraph have
+normalized maximum degree \(3\sqrt{q/2}\).
+
+For one colour let \(M(d)\) be the maximum mass of a fractional subgraph
+with maximum normalized degree \(d\) or less. Fractional matching duality gives
+\[
+ M(d)=\min_{\pi}\left\{dw+K\right\},\quad
+ w=\sum_jp_j\pi_j,\qquad
+ K=\sum_{ij\text{ of this colour}} b_{ij}(1-\pi_i-\pi_j)_+ .
+\]
+Truncation permits \(0\le\pi_j\le1\). The objective is affine on cells
+bounded by \(\pi_i+\pi_j=1\) and coordinate bounds. At a vertex of a
+minimizing cell, an anchored component of tight equations propagates
+values 0 and 1, and an odd cycle forces \(1/2\). An unanchored bipartite
+component admits a two-sided alternating perturbation. Thus prices may
+be restricted to \(\{0,1/2,1\}\), also when there are diagonal types.
+
+\begin{lemma}\label{cap}
+A colour of mass \(E>1/20\) contains a fractional subgraph of mass
+\(q=E-1/20\) with maximum normalized degree at most \(d=3\sqrt{q/2}\).
+\end{lemma}
+\begin{proof}
+For \(d\ge1\) scale the whole colour. Otherwise suppose \(M(d)<q\) and
+choose minimizing prices. Let \(s,2z\) be the masses of vertices priced
+1 and \(1/2\), set \(w=s+z\), and write \(U,V\) for the zero and half
+classes. The dual is \(dw+e(U,U)+e(U,V)/2\), counting internal edges
+once. Hence \(w\le q/d=2d/9\) and \(k=d-9w/2\ge0\).
+The total edge mass incident to the price-one set is at most \(s-s^2/2\)
+and \(e(V,V)\le2z^2\). Bounding \(e(U,V)\) by \(2z(1-s-2z)\) gives
+\[
+ E-q < w-5w^2-kw+z^2/2 .
+\]
+Alternatively \(e(U,U)+e(U,V)<2(q-dw)\), so
+\[
+ E-q < s-s^2/2+2z^2+q-2dw
+      =w-5w^2+2k^2/9-z(1-w)+3z^2/2 .
+\]
+If \(z^2/2\le kw\), the first bound suffices. Otherwise
+\(k<z^2/(2w)\le z/2\), and the extra terms in the second bound are at
+most \(z[-1+(23/9)w]\le0\), since \(w\le2/9\). Thus
+\(E-q<w-5w^2\le1/20\), a contradiction. Scale a maximum subgraph to \(q\).
+\end{proof}
+
+If a nonempty colour has \(E_R/\Delta_R\ge T\), it can supply the long
+interval proportionally. If \(E_R\ge9/20\) it supplies the entire demand.
+Otherwise Lemma~\ref{cap} applied to blue supplies the short
+mass \(q=9/20-E_R=E_B-1/20\). This also handles the analogous blue case.
+
+\section{Excluding simultaneous failure}
+Suppose now \(E_c<T\Delta_c\) for both colours and write \(e=E_B\le E_R\).
+Then \(1/2-T<e\le1/4\). Red can supply its entire capacity on the short
+interval since \(E_R\ge1/4\) and \(3\sqrt{E_R/2}\ge1\).
+Blue can supply at least \(s(e)=\min(e,9e^2/2)\) on the short interval,
+by scaling all its edge capacities to this mass.
+In both cases the supplied short mass is at most \(9/20\) since
+each colour has capacity less than \(T\).
+
+For prices of a colour define \(A_c=E_c-K\). The maximum feasible long
+mass is \(L_c=\min_{w<T}K/(1-w/T)\): the inequalities for \(M(l/T)\ge l\)
+are precisely \(l(1-w/T)\le K\). Failure of both possible colour orders
+requires \(L_B<e-1/20\) and \(L_R<9/20-s(e)\). Consequently two
+half-integral price assignments of means \(w_B,w_R<T\) give
+\begin{align}
+ A_B &> D_B=1/20+(e-1/20)w_B/T, \nonumber\\
+ A_R &> D_R=1/20-e+s(e)+(9/20-s(e))w_R/T. \label{failure}
+\end{align}
+
+Choose two endpoints \(u,v\) independently with the class distribution.
+Put \(H_c=\min(1,\pi_c(u)+\pi_c(v))\). Since edge capacity is half its
+probability under this experiment, for any \(\alpha,\beta\ge0\) and
+\(\eta\in\mathbb R\),
+\begin{equation}
+ \alpha A_R+\beta A_B\le
+ \eta e+\tfrac12\E\max\{\alpha H_R,\beta H_B-\eta\}. \label{support}
+\end{equation}
+For each price assignment its marginal law is determined by
+\(a_c=\prob(\pi_c=1)\), \(h_c=\prob(\pi_c\ge1/2)\); its mean is
+\((a_c+h_c)/2\). Fix the second endpoint's prices. The maximum in
+\eqref{support} is the maximum of a nondecreasing function of one price
+and a nondecreasing function of the other. At each height the union of
+their two upper tails is largest when those tails overlap as little as
+possible. Assigning red prices downwards and blue prices upwards on a
+uniform coordinate does so at every height. Integrating over the heights
+proves the asserted domination for one endpoint. Apply it first to one
+endpoint and then to the other, independently. This single opposite
+ordering bounds \eqref{support} for every \(\eta\). Increasing either
+marginal pointwise preserves its upper bound.
+
+\begin{lemma}[Integer interval check]\label{cert}
+Inequalities \eqref{failure} cannot both hold on
+\(1/2-T<e\le1/4,\ 0\le a_c\le h_c,\ a_c+h_c<2T\).
+\end{lemma}
+\begin{proof}
+The two companion verifiers exhaust closed boxes covering this real domain.
+
+For \(e\in[l,u]\), use downward-rounded lower bounds \(\rho_c\le w_c/T\)
+with \(0\le\rho_c\le1\). Lower bounds for \(D_B,D_R\) are
+\[
+ 1/20+(l-1/20)\rho_B,\qquad
+ 1/20-u+s(l)+(9/20-s(l))\rho_R.
+\]
+The latter uses \(1-\rho_R\ge0\). Use upper endpoints for the two price
+tails in each colour in the opposite ordering. There are at most five
+intervals in the resulting uniform-coordinate partition. For each pair of
+intervals take its exact capacity and both clipped endpoint-price sums.
+Use directions
+\((1,0),(0,1),(1,1),(2,1),(1,2)\).
+If any resulting upper bound for \(\alpha A_R+\beta A_B\) is at most the
+same combination of the two lower bounds, exclude the entire box.
+Bisect a remaining box and include both children.
+
+The JavaScript implementation uses units of \(10^{-6}\) for box endpoints
+and the lower bound \(3.162277<\sqrt{10}\). It evaluates the best
+upper score by assigning blue mass to pairs in order of decreasing
+gain \(\beta H_B-\alpha H_R\), respecting \(e\in[l,u]\). For fixed \(e\)
+the threshold gain is a supporting price in \eqref{support}; ties may
+be fractionally split. It can contract a box using \(A_c\le w_c\).
+In particular, in a lower bound for \(9/20-s(u)\) it rounds \(s(u)\)
+up before subtracting. All integer products used to certify exclusions
+fit within exact binary64 integer range, and nonintegral quotients used
+in floor or ceiling lie further from a rounding boundary than their
+machine spacing.
+
+The checked C\# implementation uses \(10^{-5}\) units and coordinates
+\(w_c,z_c\), with \(2z_c=\prob(\pi_c=1/2)\). Thus \(a_c=w_c-z_c\)
+and \(h_c=w_c+z_c\). It tests \eqref{support} directly at all integer
+prices for the doubled gains from \(-4\) to \(4\). In \(\eta e\) it uses
+the upper endpoint for positive \(\eta\) and the lower endpoint for
+negative \(\eta\). It uses checked 64-bit integer arithmetic. Both runs
+terminate without an uncovered box.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Verifier & Boxes visited & Leaf boxes & Maximum depth\\\midrule
+\texttt{verify-joint-prices.mjs} & 2,745,429 & 1,372,715 & 36\\
+\texttt{CheckTwoColours.cs} & 2,757,829 & 1,378,915 & 36\\\bottomrule
+\end{tabular}
+\end{center}
+The programs are distinct implementations of this lemma. Their input
+is the full real parameter domain and their finite interval boundaries
+are rational.
+\end{proof}
+Lemma~\ref{cert} proves that one of the two colour orders succeeds.
+Together with Lemma~\ref{cap}, it gives a measurable allocation for
+every finite template.
+
+\section{From fractional loads to ladder chains}\label{transfer}
+Fix \(C_1>\sqrt{10}=C\), let \(N=\lceil C_1t\rceil\), and colour \(K_N\)
+arbitrarily. Use its individual vertices as classes of mass \(1/N\),
+assigning arbitrary colours to their diagonals. Sample a feasible
+allocation from the preceding sections at \(y=X/C\), for \(X\) uniform
+on \([0,1]\), and multiply its flows by \(C\).
+The resulting single-colour sample has total mass \(X\), incidence at
+each vertex at most \(C/N\), and mean mass on each unordered pair at
+most \((C/N)^2/9\), since \(dX=C\,dy\). The same upper bound suffices
+for a diagonal.
+
+\paragraph{Bridge links.}
+Partition the columns of \(L_t\) into consecutive blocks of fixed length
+\(B\), with a possible short final block. Order the edges within blocks
+first, one block at a time, then the two rail edges per boundary. The
+last \(2(\lceil t/B\rceil-1)\) prefixes involving bridges can be
+reserved in descending order by finding a monochromatic ladder and
+retaining just the required prefix, as follows. The maximum degree
+already removed is at most \(6t/B+O(1)\). For sufficiently large \(B\)
+the residual graph has relative minimum degree above \(3/4\) by a
+fixed margin. Take the two-colour degree form of the regularity lemma
+\cite[Theorem 3.2]{bkll}, with small density cutoff and many clusters.
+Its reduced graph still has minimum degree above \(3k/4\), as seen by
+summing the retained degrees in each cluster of a \(k\)-cluster partition.
+Choose one dense regular colour on each retained pair.
+The long-cycle theorem \cite[Theorem 2.2]{bkll} supplies a monochromatic
+path on at least \(2k/3-O(1)\) clusters.
+
+To lift an even path on \(2b\) clusters, remove the vertices with low
+degree towards either path neighbour; by regularity this costs only a
+small fraction per cluster. Trim to common even size \(M\), so that
+consecutive pairs are super-regular. The ladder with \(bM-1\) rungs has
+\(bM\) levels indexed by row plus column, each containing at most two
+vertices. Assign \(M\) consecutive levels alternately to the two
+clusters of each successive path pair. Every cluster receives at most
+\(M\) vertices, and the connecting edges go between consecutive clusters
+because \(M\) is even. Pad with isolated vertices and apply the
+arrangeable blow-up lemma \cite[Theorem 4]{bktw}. The guest has bounded
+degree and hence bounded arrangeability. The regularity tolerance
+depends on the density and reduced maximum degree, which is two,
+independently of the number of clusters. Taking the cutoffs and
+rounding losses small enough gives at least \((1/3-o_{\rm par}(1))N>t\)
+rungs, since \(C_1>3\). This proves the bridge step.
+
+\paragraph{Projecting the sample.}
+Let \(\lambda=C_1/C\), choose \(1<\sigma<\lambda\), then take \(\delta>0\)
+so small that \(\sigma(1-4\delta)>1\) and
+\(\sigma/(1-4\delta)<\lambda^2\). In the residual host after reserving
+bridges, take a fresh simultaneous regular partition with equal cluster
+size \(M\), \(k_0\le k\le K\), and exceptional vertices.
+Keep both colours on a pair if both qualify in the cleaned graph.
+Mark as bad all reserved edges, deleted edges, diagonals, edges within
+clusters, edges at exceptional vertices and edges of a colour below its
+cutoff \(\gamma\). Their number is
+\(O((B^{-1}+1/k_0+\epsilon+\gamma)N^2+N)\);
+the degree form charges all deleted edges to its per-vertex loss.
+Thus the expected marked mass is at most \(\delta^2\) when \(B,k_0\)
+are large and \(\gamma,\epsilon\) small enough. The tolerance \(\epsilon\)
+may be chosen after \(B,\gamma\), independently of the eventual \(K\).
+
+Retain samples with \(X\ge3\delta\) losing at most \(\delta\) mass to
+bad types. Their probability \(P\) is at least \(1-4\delta\).
+Remove the bad mass, then project the remaining coordinates \(Z_h\)
+onto cluster pairs, retaining the colour. Each resulting sample uses
+one colour. Each cluster's incidence is at most \(CM/N\); on a
+pair-colour type of actual retained density \(p\ge\gamma\) the conditional
+mean is at most \(pM^2(C/N)^2/(9P)\).
+Under this conditioning the distribution of \(X\) is nonatomic and
+has density at most \(1/P\). Its distribution function evaluated at
+\(X\) gives a uniform \(U\) with \(X\ge3\delta+PU\). Thus
+\[
+ \sigma\sum_h Z_h\ge \sigma(2\delta+PU)\ge 2\delta+U .
+\]
+
+For each internal prefix \(i\), independently sample conditional on
+\((i-1)/m\le U\le i/m\). Request \(q_{ih}=\lfloor\sigma tZ_h/B\rfloor\)
+disjoint \(L_B\)'s on type \(h\). The number \(Q_i\) of touched
+target blocks is \(i/(3B-2)+O(1)\). For fixed sufficiently large \(B\)
+and then large \(t\), the \(i\)-th request total
+\(J_i=\sum_hq_{ih}\) exceeds \(Q_i+\delta t/B\) uniformly:
+the overhead factor \(3B/(3B-2)\) is \(1+O(1/B)\), and rounding costs
+at most \(O(K^2)\) blocks per link.
+At a fixed link and cluster the requests use at most
+\((\sigma/\lambda+o(1))M\) vertices. For a given pair-colour type, the
+sum of sample means over internal links is at most \(m\) times the
+overall conditional mean. Independence, boundedness, Chebyshev's
+inequality and the bounded number of types give a choice for which all
+these sums of sampled masses exceed their mean bounds by at most \(o(t)\).
+The requested edge count on each type is consequently at most
+\((\sigma/(P\lambda^2)+o(1))pM^2\). Both kinds of resource have a fixed
+positive relative margin.
+
+\paragraph{Copies with bounded marginals.}
+Write \(b=3B-2\). For any prescribed \(\xi>0\), in each retained regular
+pair there is a distribution on side-respecting copies of \(L_B\) with
+single-vertex probability at most \((1+\xi)B/M\) and single-edge
+probability at most \((1+\xi)b/(pM^2)\). The probability of using any
+\(j\le2B\) specified distinct vertices is \(O_{B,\gamma}(M^{-j})\).
+To see this, regularity bounds the cut discrepancy from constant \(p\) by
+\(\epsilon M^2\). Telescoping one edge at a time then counts each fixed
+simple bipartite pattern \(F\) with normalized homomorphism density
+\(p^{e(F)}+O_F(\epsilon)\); after fixing the other vertices, the two
+endpoint factors separate into bounded functions. Collisions cost
+\(O_F(1/M)\). Start from uniform labelled embeddings. For a fixed vertex
+role the normalized rooted extension count has mean close to \(p^b\)
+and second moment close to \(p^{2b}\) by gluing two copies at that
+vertex. For a fixed edge role at a uniformly chosen present edge, the
+corresponding limits are \(p^{b-1},p^{2b-2}\): glue on the edge and
+condition on its presence. With \(\gamma,B\) fixed, the resulting
+variances make the fraction of exceptional roots arbitrarily small as
+\(\epsilon\) decreases and \(M\) grows. Delete all embeddings using a
+high-count root in its tested role. The crude bound \(O_B(M^{2B-j})\)
+at \(j\) fixed vertices makes the fraction of embeddings deleted
+arbitrarily small. Summing the good-root bounds over roles gives the
+asserted marginals. Choose \(\xi\) within the two resource margins
+before choosing \(\epsilon\).
+
+\paragraph{A matching for all links.}
+Use hypergraph vertices of two kinds: host edges and ordered pairs
+\((i,v)\) of a link index and a host vertex. A copy drawn for \(i,h\)
+uses its \(b\) edges and \(2B\) link-vertex pairs as one hyperedge of
+uniformity \(5B-2\). Give it weight \(q_{ih}\) times its probability,
+combining identical images. Each hypergraph vertex has incident weight
+at most \(1-\zeta\) for some \(\zeta>0\) by the margins and marginals.
+For distinct vertices the common weight is \(O(1/t)\). In fact two
+host edges specify at least three vertices among \(O(t^2)\) requests,
+and two different link-vertex pairs in the same link specify two among
+\(O(t)\) requests there. A host edge and link-vertex pair specify at
+least two within that link. Here \(M=\Theta(t)\) for fixed parameters.
+Each hyperedge weight is \(O(t^{1-2B})\). The total weight for each
+link \(i\) is \(J_i=\Theta(t)\) uniformly.
+
+Independently retain each hyperedge of weight \(w\) with probability
+\(Dw\), \(D=\lfloor\sqrt t\rfloor\). Concentration gives simultaneously
+maximum degree at most \(D\), maximum codegree at most \(D^{1/2}\), and
+\((1+o(1))D J_i\) edges of each link tag: the respective means are at
+most \((1-\zeta)D\), \(O(D/t)\), and \(D J_i\), and only polynomially
+many tests are needed. The pseudorandom matching theorem
+\cite[Theorem 1.2]{egj} with codegree exponent \(1/2\) applies with
+the indicators of the link tags. Their weights are \(\Theta(Dt)\gg
+D^{3/2}\); the numbers of edges and indicators are polynomial in \(t\)
+for fixed \(B\). There is a matching giving \((1+o(1))J_i\) blocks
+for every \(i\). The additive surplus leaves at least \(Q_i\).
+Trim the blocks to the prescribed prefix, then include the reserved
+bridge links. This realizes the chain in every \(K_N\).
+Letting \(C_1\downarrow\sqrt{10}\) proves Theorem~\ref{main}.
+
+\paragraph{Verification and scope.}
+The computer-assisted step is Lemma~\ref{cert}. Its companion programs
+run with Node.js or a checked C\# compiler, respectively. The theorem
+determines a leading coefficient; finite thresholds and the size of the
+error term are separate questions. The author used AI tools for
+mathematical development, editing and computational verification.
+The source and both verification programs accompany this preprint.
+
+
+\begin{thebibliography}{9}
+\bibitem{bkll} J. Balogh, A. Kostochka, M. Lavrov and X. Liu,
+Monochromatic paths and cycles in 2-edge-colored graphs with large minimum degree.
+\arx{1906.02854}.
+\bibitem{bktw} J. B\"ottcher, Y. Kohayakawa, A. Taraz and A. W\"urfl,
+An extension of the blow-up lemma to arrangeable graphs. \arx{1305.2059}.
+\bibitem{cz} G. Chartrand and P. Zhang, Target Ramsey numbers in graphs.
+\emph{J. Combin. Math. Combin. Comput.} 131 (2026), 353--371.
+\bibitem{egj} S. Ehard, S. Glock and F. Joos,
+Pseudorandom hypergraph matchings. \arx{1907.09946}.
+\bibitem{lecomte} G. Lecomte, Connected counterexamples for target Ramsey
+numbers. \arx{2608.06446}.
+\bibitem{msst} G. O. Mota, G. N. S\'ark\"ozy, M. Schacht and A. Taraz,
+Ramsey numbers for bipartite graphs with small bandwidth. \arx{1602.05972}.
+\bibitem{yoshida} N. Yoshida, Smallest counterexamples for target Ramsey
+numbers: the bowtie and the square grid. Research manuscript and
+\href{https://doi.org/10.5281/zenodo.24687470}{version 3.0.0 research archive}.
+\end{thebibliography}
+\end{document}
+

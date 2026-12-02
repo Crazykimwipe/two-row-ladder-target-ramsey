@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this preprint when using the paper or verification programs."
+title: "The asymptotic target Ramsey number of the two-row ladder"
+authors:
+  - family-names: Yoshida
+    given-names: Naoki
+    orcid: "https://orcid.org/0009-0004-1743-1701"
+version: 1.0.0
+date-released: 2026-12-02
+type: article
